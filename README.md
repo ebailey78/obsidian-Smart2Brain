@@ -4,16 +4,16 @@
 
 </div>
 
-# Your Smart Second Brain
+# Your ObsidianLM
 
-Your Smart Second Brain is a **free** and **open-source** Obsidian plugin to improve your overall knowledge management.
+Your ObsidianLM is a **free** and **open-source** Obsidian plugin to improve your overall knowledge management.
 It serves as your **personal assistant**, powered by large language models like ChatGPT or Llama2.
 It can directly access and process your notes, eliminating the need for manual prompt editing and it can operate **completely offline**, ensuring your data remains private and secure.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://github.com/your-papa/obsidian-Smart2Brain/assets/48623649/3e9cb3bc-ea57-4afc-b616-9c9360e39232">
   <source media="(prefers-color-scheme: light)" srcset="https://github.com/your-papa/obsidian-Smart2Brain/assets/48623649/9948671a-ebc4-4315-b376-0918c6f7f4f8">
-  <img alt="S2B Chat" src="https://github.com/your-papa/obsidian-Smart2Brain/assets/48623649/9948671a-ebc4-4315-b376-0918c6f7f4f8">
+  <img alt="ObsidianLM Chat" src="https://github.com/your-papa/obsidian-Smart2Brain/assets/48623649/9948671a-ebc4-4315-b376-0918c6f7f4f8">
 </picture>
 
 
@@ -42,7 +42,7 @@ It can directly access and process your notes, eliminating the need for manual p
 # 🔧 Getting started
 > [!NOTE]  
 > If you use **Obsidian Sync** the vector store binaries might take up a lot of space due to the version history.  
-> Exclude the `.obsidian/plugins/smart-second-brain/vectorstores` folder in the Obsidian Sync settings to avoid this.
+> Exclude the `.obsidian/plugins/obsidianlm/vectorstores` folder in the Obsidian Sync settings to avoid this.
 
 Follow the onboarding instructions provided on initial plugin startup in Obsidian.
 

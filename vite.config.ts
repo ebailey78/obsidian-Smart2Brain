@@ -7,7 +7,7 @@ import typescript from '@rollup/plugin-typescript';
 const setOutDir = (mode: string) => {
     switch (mode) {
         case 'development':
-            return './build/smart-second-brain/';
+            return './build/obsidianlm/';
         case 'production':
             return 'build/prod';
     }
@@ -26,7 +26,7 @@ export default defineConfig(({ mode }) => {
                 output: {
                     entryFileNames: 'main.js',
                     assetFileNames: 'styles.css',
-                    sourcemapBaseUrl: pathToFileURL(`${__dirname}/build/smart-second-brain/`).toString(),
+                    sourcemapBaseUrl: pathToFileURL(`${__dirname}/build/obsidianlm/`).toString(),
                 },
                 external: [
                     'obsidian',

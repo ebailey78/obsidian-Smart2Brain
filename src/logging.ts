@@ -13,15 +13,15 @@ class Logger {
     }
 
     static debug(...args: any[]) {
-        if (Logger.logLevel <= LogLvl.DEBUG) console.debug('[S2B]', ...args);
+        if (Logger.logLevel <= LogLvl.DEBUG) console.debug('[ObsidianLM]', ...args);
     }
 
     static info(...args: any[]) {
-        if (Logger.logLevel <= LogLvl.INFO) console.info('[S2B]', ...args);
+        if (Logger.logLevel <= LogLvl.INFO) console.info('[ObsidianLM]', ...args);
     }
 
     static error(...args: any[]) {
-        if (Logger.logLevel <= LogLvl.ERROR) console.error('[S2B]', ...args);
+        if (Logger.logLevel <= LogLvl.ERROR) console.error('[ObsidianLM]', ...args);
     }
 }
 

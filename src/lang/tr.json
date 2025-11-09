@@ -4,7 +4,7 @@
         "install": "Kur"
     },
     "ribbon": {
-        "chat": "S2B Sohbetini Aç"
+        "chat": "ObsidianLM Sohbetini Aç"
     },
     "cmd": {
         "chat": "Sohbeti Aç",
@@ -29,23 +29,23 @@
         "description": "Üçüncü parti hizmetler üzerinden çalıştırmak istediğinizden emin misiniz? Kişisel verileriniz OpenAI gibi üçüncü parti hizmetlerle paylaşılacaktır."
     },
     "notice": {
-            "still_running": "Smart Second Brain hala çalışıyor. Lütfen bekleyin.",
-            "still_indexing": "Smart Second Brain hala dizinliyor. Lütfen bekleyin.",
-            "ollama_not_running": "Smart Second Brain'i başlatmadan önce Ollama'nın çalıştığından emin olun.",
-            "ollama_gen_model": "Ollama modeli kurulu değil. Smart Second Brain'i başlatmadan önce lütfen modeli kurun.",
-            "ollama_embed_model": "Ollama modeli kurulu değil. Smart Second Brain'i başlatmadan önce lütfen modeli kurun.",
-            "openai_key": "Smart Second Brain'i başlatmadan önce OpenAI API Anahtarınızın geçerli olduğundan emin olun.",
-            "failed": "Smart Second Brain başlatılamadı (Hata: {error}). Lütfen tekrar deneyin.",
-            "failed_indexing": "Notlarınız smart second brain'e dizinlenemedi. Lütfen tekrar deneyin.",
-            "done": "Smart Second Brain başlatıldı.",
+            "still_running": "ObsidianLM hala çalışıyor. Lütfen bekleyin.",
+            "still_indexing": "ObsidianLM hala dizinliyor. Lütfen bekleyin.",
+            "ollama_not_running": "ObsidianLM'i başlatmadan önce Ollama'nın çalıştığından emin olun.",
+            "ollama_gen_model": "Ollama modeli kurulu değil. ObsidianLM'i başlatmadan önce lütfen modeli kurun.",
+            "ollama_embed_model": "Ollama modeli kurulu değil. ObsidianLM'i başlatmadan önce lütfen modeli kurun.",
+            "openai_key": "ObsidianLM'i başlatmadan önce OpenAI API Anahtarınızın geçerli olduğundan emin olun.",
+            "failed": "ObsidianLM başlatılamadı (Hata: {error}). Lütfen tekrar deneyin.",
+            "failed_indexing": "Notlarınız ObsidianLM'e dizinlenemedi. Lütfen tekrar deneyin.",
+            "done": "ObsidianLM başlatıldı.",
             "error": "Bir hata oluştu. Lütfen hatanın düzelmesini bekleyin.",
-            "not_initialized": "Smart Second Brain başlatılmadı. Lütfen önce başlatın.",
+            "not_initialized": "ObsidianLM başlatılmadı. Lütfen önce başlatın.",
             "plugin_data_cleared": "Eklenti verileri temizlendi.",
             "api_key_invalid": "API Anahtarı geçersiz!",
             "error_pulling_model": "Ollama'dan model çekilemedi (Hata: {error}). Lütfen tekrar deneyin.",
             "copied_to_clipboard": "Panoya kopyalandı:\n{text}",
             "no_notes_retrieved": "Hiçbir not alınamadı. Belki benzerlik eşiğini düşürün.",
-            "run_failed": "Smart Second Brain çalıştırılamadı (Hata: {error}). Lütfen tekrar deneyin.",
+            "run_failed": "ObsidianLM çalıştırılamadı (Hata: {error}). Lütfen tekrar deneyin.",
             "models_deleted": "{model} Modeli silindi",
             "no_models": "{model} Modeli bulunamadı",
             "model_pull_canceled": "Model çekme iptal edildi"
@@ -66,19 +66,19 @@
         "delete": "Sohbet Geçmişini Sil",
         "toggle_papa": "Notlarınızla Sohbet Ediliyor",
         "toggle_llm": "Sade LLM ile Sohbet Ediliyor",
-        "stop": "Smart Second Brain'inizi Durdurun",
-        "send": "Smart Second Brain'inizi Çalıştırın",
+        "stop": "ObsidianLM'inizi Durdurun",
+        "send": "ObsidianLM'inizi Çalıştırın",
         "retry_error": "Bir hata oluştu. Başlatmayı tekrar deneyin",
         "reinitialize": "Ayarlar değişti, Yeniden Başlat",
-        "input_placeholder": "Smart Second Brain'inizle sohbet edin..."
+        "input_placeholder": "ObsidianLM'inizle sohbet edin..."
     },
     "onboarding": {
-        "welcome_msg": "Smart Second Brain'inize hoş geldiniz! Notlarınızdaki bilgileri bulmaya ve işlemeye yardımcı olan kişisel AI asistanınız.",
+        "welcome_msg": "ObsidianLM'inize hoş geldiniz! Notlarınızdaki bilgileri bulmaya ve işlemeye yardımcı olan kişisel AI asistanınız.",
         "setup": "Kurulum",
         "test": "Test",
         "privacy_mode_note": "Asistanınız gizlilik modunda çalışacak. Bu, internete bağlı olmadığı ve Ollama'yı kullanarak tamamen yerel olarak çalıştığı anlamına gelir.",
-        "openai_mode_note": "Asistanınız çalışmak için üçüncü parti hizmetleri kullanacak. Bu, tüm kişisel bilgilerinizi bu hizmetlerle paylaşmanız gerektiği ve Smart Second Brain'inizin ChatGPT gibi OpenAI'ın büyük dil modellerini kullanabilmek için internete bağlı olması gerektiği anlamına gelir.",
-        "init": "Smart Second Brain'inizi başlatın",
+        "openai_mode_note": "Asistanınız çalışmak için üçüncü parti hizmetleri kullanacak. Bu, tüm kişisel bilgilerinizi bu hizmetlerle paylaşmanız gerektiği ve ObsidianLM'inizin ChatGPT gibi OpenAI'ın büyük dil modellerini kullanabilmek için internete bağlı olması gerektiği anlamına gelir.",
+        "init": "ObsidianLM'inizi başlatın",
         "init_label": "Başlatmak için tıklayın",
         "ollama": {
             "deamon": {
@@ -134,12 +134,12 @@
         "clear_label": "Temizle",
         "relaunch": "Yeniden Başlat",
         "autostart": "Otomatik Başlat",
-        "autostart_desc": "Obsidian başladığında Smart Second Brain'i otomatik olarak başlatın.",
+        "autostart_desc": "Obsidian başladığında ObsidianLM'i otomatik olarak başlatın.",
         "num_docs_retrieve": "Alınacak Doküman Sayısı",
         "num_docs_retrieve_desc": "Arşivinizden alınacak maksimum doküman sayısı. Dokümanlar notlara eşdeğer değildir.",
         "debugging": "Hata Ayıklama",
         "langsmith_key": "Langsmith API Anahtarı",
-        "langsmith_key_desc": "Smart Second Brain'inizin iç işleyişini izlemek ve değerlendirmek istiyorsanız bir Langsmith API Anahtarı sağlayın.",
+        "langsmith_key_desc": "ObsidianLM'inizin iç işleyişini izlemek ve değerlendirmek istiyorsanız bir Langsmith API Anahtarı sağlayın.",
         "verbose": "Geliştirici Konsolu günlüğü",
         "verbose_desc": "Geliştirici Konsolunda ayrıntılı günlüğü etkinleştirin.",
         "openai": {
@@ -182,7 +182,7 @@
         }
     },
     "quick_settings": {
-        "initialize": "Smart Second Brain'inizi başlatın",
+        "initialize": "ObsidianLM'inizi başlatın",
         "indexing_vault": "Arşiv dizinleniyor",
         "time_left_minutes": "Yaklaşık {minutes}dk {seconds}sn kaldı...",
         "time_left_seconds": "Yaklaşık {seconds}sn kaldı...",
@@ -191,13 +191,13 @@
         "resume_indexing": "Dizinlemeye Devam Et",
         "cancel_indexing": "Dizinlemeyi İptal Et",
         "retry_initialization": "Başlatmayı Tekrar Dene",
-        "mode_changed": "{model} ile \nSmart Second Brain'i Yeniden Başlat",
-        "reinitialize": "Smart Second Brain'i Yeniden Başlat",
+        "mode_changed": "{model} ile \nObsidianLM'i Yeniden Başlat",
+        "reinitialize": "ObsidianLM'i Yeniden Başlat",
         "chat_via": "{model} üzerinden sohbet et",
         "chatview": "Rahat Sohbet Görünümü",
         "similarity_threshold": "Benzerlik",
         "creativity": "Yaratıcılık",
-        "settings_changed": "Ayarlar değişti.\nSmart Second Brain'i Yeniden Başlat.",
+        "settings_changed": "Ayarlar değişti.\nObsidianLM'i Yeniden Başlat.",
         "open": "Hızlı ayarları aç",
         "close": "Hızlı ayarları kapat",
         "error": {

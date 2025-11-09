@@ -56,7 +56,7 @@ export class ChatView extends TextFileView implements HoverParent {
     }
 
     getDisplayText() {
-        return this.file?.basename || 'Second Brain Chat';
+        return this.file?.basename || 'ObsidianLM Chat';
     }
 
     async onLoadFile(file: TFile) {

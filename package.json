@@ -1,5 +1,5 @@
 {
-    "name": "smart-second-brain",
+    "name": "obsidianlm",
     "version": "1.1.0",
     "main": "main.js",
     "devDependencies": {

@@ -1,9 +1,9 @@
 # Repo Map
 
 ## High-level structure
-- `manifest.json` – Obsidian plugin manifest (id `smart-second-brain`, desktop-only, min app `1.5.0`).
+- `manifest.json` – Obsidian plugin manifest (id `obsidianlm`, desktop-only, min app `1.5.0`).
 - `src/main.ts` – plugin entry that registers settings tab, ribbon commands, views, global metadata/vault listeners, and persists `PluginData`. Loads `SmartSecondBrain` and wires Svelte stores to Obsidian events.
-- `src/SmartSecondBrain.ts` – orchestrates everything related to the `papa-ts` backend (init, incremental embeddings via `Papa.embedDocuments`, running chats, vector store persistence under `.obsidian/plugins/smart-second-brain/vectorstores`).
+- `src/SmartSecondBrain.ts` – orchestrates everything related to the `papa-ts` backend (init, incremental embeddings via `Papa.embedDocuments`, running chats, vector store persistence under `.obsidian/plugins/obsidianlm/vectorstores`).
 - `src/store.ts` – Svelte store singletons for plugin state, chat history, run state, error state, etc. Utilities for serialising chats.
 - `src/components/**` – Svelte components grouped by feature: `Chat` UI, onboarding flow, modal dialogs, settings (Ollama/OpenAI config), base UI primitives.
 - `src/views/**` – Obsidian `ItemView` wrappers embedding the Svelte components (`ChatView`, onboarding/setup view, settings view).
@@ -14,7 +14,7 @@
 
 ## Data & runtime flow
 1. On load the plugin hydrates `PluginData` from Obsidian storage into the `data` store and instantiates `SmartSecondBrain`.
-2. `SmartSecondBrain.init()` validates provider configuration (Ollama running, OpenAI key), instantiates a `Papa` client, then uses `obsidianDocumentLoader` to stream every markdown file (minus `excludeFF`) into the Papa embedding pipeline. The resulting Orama vector store binary is saved per-embedding model in `.obsidian/plugins/smart-second-brain/vectorstores/<model>.bin`.
+2. `SmartSecondBrain.init()` validates provider configuration (Ollama running, OpenAI key), instantiates a `Papa` client, then uses `obsidianDocumentLoader` to stream every markdown file (minus `excludeFF`) into the Papa embedding pipeline. The resulting Orama vector store binary is saved per-embedding model in `.obsidian/plugins/obsidianlm/vectorstores/<model>.bin`.
 3. The plugin registers Obsidian vault listeners (`metadataCache.changed`, `vault.delete`, `vault.rename`) that forward single-file updates into `SmartSecondBrain` which in turn calls Papa’s incremental embedding/deletion helpers.
 4. Chat UI (`src/components/Chat/*.svelte`) reads from the `chatHistory` store, dispatches user prompts, and renders assistant responses streamed via `SmartSecondBrain.runPapa()` which yields tokens from Papa’s RAG runner.
 5. Settings UI (`src/components/Settings/*.svelte`) edits the `data` store, hitting helper controllers to verify provider connectivity (Ollama models, OpenAI key). `views/Settings.ts` exposes the tab inside Obsidian settings.

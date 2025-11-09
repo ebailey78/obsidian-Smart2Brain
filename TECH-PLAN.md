@@ -1,7 +1,7 @@
 # TECH-PLAN
 
 ## Mission recap
-Modernize the Smart Second Brain fork into a modular Obsidian plugin that can ingest external sources, manage embeddings/indexes inside the vault, support OpenAI-compatible providers, and lay groundwork for autonomous tooling while preserving user data and reliability.
+Modernize the ObsidianLM fork into a modular Obsidian plugin that can ingest external sources, manage embeddings/indexes inside the vault, support OpenAI-compatible providers, and lay groundwork for autonomous tooling while preserving user data and reliability.
 
 ## 1. Current architecture map
 ```
@@ -37,7 +37,7 @@ Modernize the Smart Second Brain fork into a modular Obsidian plugin that can in
 
 ## 2. Target architecture map
 ```
-obsidian-s2b-fork/src
+obsidianlm-fork/src
 ├─ plugin.ts (entry) -> App bootstrap
 ├─ app/ (Svelte UI + commands)
 ├─ settings/ (schema + persistence)

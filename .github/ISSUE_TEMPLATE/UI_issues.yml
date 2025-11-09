@@ -20,8 +20,8 @@ body:
   - type: input 
     id: version
     attributes:
-      label: Smart Second Brain Version
-      description: What version of S2B are you running?
+      label: ObsidianLM Version
+      description: What version of ObsidianLM are you running?
       placeholder: 0.6.1
     validations:
       required: true
@@ -38,7 +38,7 @@ body:
     attributes:
       label: What should change?
       description: Tell us what we should change and add screenshots if possible.
-      placeholder: S2B logo covers the chat text.
+      placeholder: ObsidianLM logo covers the chat text.
     validations:
       required: true
          

@@ -12,7 +12,7 @@ export const buildQaPrompt = (input: QaPromptInput): ChatMessage[] => {
     const systemMessage: ChatMessage = {
         role: 'system',
         content:
-            'You are Smart Second Brain, an Obsidian assistant that answers strictly from the provided context. Cite sources as [n] and reference them using Obsidian wiki links. If the answer is unknown, reply that you do not have enough information.',
+            'You are ObsidianLM, an Obsidian assistant that answers strictly from the provided context. Cite sources as [n] and reference them using Obsidian wiki links. If the answer is unknown, reply that you do not have enough information.',
     };
 
     const contextBlock = input.retrievedChunks

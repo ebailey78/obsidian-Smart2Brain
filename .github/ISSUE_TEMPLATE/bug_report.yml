@@ -32,8 +32,8 @@ body:
   - type: input 
     id: version
     attributes:
-      label: Smart Second Brain Version
-      description: What version of S2B are you running?
+      label: ObsidianLM Version
+      description: What version of ObsidianLM are you running?
       placeholder: 0.6.1
     validations:
       required: true

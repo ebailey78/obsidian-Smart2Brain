@@ -1,6 +1,6 @@
 ## 0) Mission
 
-Evaluate and modernize the fork of **Smart Second Brain (S2B)**, then extend it to:
+Evaluate and modernize the fork of **ObsidianLM**, then extend it to:
 
 1. ingest external sources (PDF/HTML/YouTube) into markdown notes,
 2. auto-tag and auto-link notes,
@@ -59,7 +59,7 @@ You are Codex. Produce actionable diffs, tests, and docs. Optimize for reliabili
 ## 4) Proposed Folder Structure (target state)
 
 ```
-obsidian-s2b-fork/
+obsidianlm-fork/
   src/
     app/                     # UI and commands
     plugin.ts                # main entry

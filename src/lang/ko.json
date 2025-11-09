@@ -1,10 +1,10 @@
-{
+﻿{
     "general": {
         "delete": "삭제",
         "install": "설치"
     },
     "ribbon": {
-        "chat": "S2B 채팅 열기"
+        "chat": "ObsidianLM 채팅 열기"
     },
     "cmd": {
         "chat": "채팅 열기",
@@ -29,23 +29,23 @@
         "description": "타사를 통해 실행하시겠습니까? 귀하의 개인 데이터가 OpenAI와 같은 타사 서비스와 공유됩니다."
     },
     "notice": {
-        "still_running": "Smart Second Brain이 아직 실행 중입니다. 기다려 주세요.",
-        "still_indexing": "Smart Second Brain이 아직 색인 중입니다. 기다려 주세요.",
-        "ollama_not_running": "Smart Second Brain을 초기화하기 전에 Ollama가 실행 중인지 확인해 주세요.",
-        "ollama_gen_model": "Ollama 모델이 설치되지 않았습니다. Smart Second Brain을 초기화하기 전에 모델을 설치해 주세요.",
-        "ollama_embed_model": "Ollama 모델이 설치되지 않았습니다. Smart Second Brain을 초기화하기 전에 모델을 설치해 주세요.",
-        "openai_key": "Smart Second Brain을 초기화하기 전에 OpenAI API 키가 유효한지 확인해 주세요.",
-        "failed": "Smart Second Brain 초기화에 실패했습니다 (오류: {error}). 다시 시도해 주세요.",
-        "failed_indexing": "Smart Second Brain에 노트를 색인하는 데 실패했습니다. 다시 시도해 주세요.",
-        "done": "Smart Second Brain이 초기화되었습니다.",
+        "still_running": "ObsidianLM이 아직 실행 중입니다. 기다려 주세요.",
+        "still_indexing": "ObsidianLM이 아직 색인 중입니다. 기다려 주세요.",
+        "ollama_not_running": "ObsidianLM을 초기화하기 전에 Ollama가 실행 중인지 확인해 주세요.",
+        "ollama_gen_model": "Ollama 모델이 설치되지 않았습니다. ObsidianLM을 초기화하기 전에 모델을 설치해 주세요.",
+        "ollama_embed_model": "Ollama 모델이 설치되지 않았습니다. ObsidianLM을 초기화하기 전에 모델을 설치해 주세요.",
+        "openai_key": "ObsidianLM을 초기화하기 전에 OpenAI API 키가 유효한지 확인해 주세요.",
+        "failed": "ObsidianLM 초기화에 실패했습니다 (오류: {error}). 다시 시도해 주세요.",
+        "failed_indexing": "ObsidianLM에 노트를 색인하는 데 실패했습니다. 다시 시도해 주세요.",
+        "done": "ObsidianLM이 초기화되었습니다.",
         "error": "오류가 발생했습니다. 오류가 해결될 때까지 기다려 주세요.",
-        "not_initialized": "Smart Second Brain이 초기화되지 않았습니다. 먼저 초기화해 주세요.",
+        "not_initialized": "ObsidianLM이 초기화되지 않았습니다. 먼저 초기화해 주세요.",
         "plugin_data_cleared": "플러그인 데이터가 지워졌습니다.",
         "api_key_invalid": "API 키가 유효하지 않습니다!",
         "error_pulling_model": "Ollama에서 모델을 가져오는 데 실패했습니다 (오류: {error}). 다시 시도해 주세요.",
         "copied_to_clipboard": "클립보드에 복사됨:\n{text}",
         "no_notes_retrieved": "검색된 노트가 없습니다. 유사도 임계값을 낮춰보세요.",
-        "run_failed": "Smart Second Brain 실행에 실패했습니다 (오류: {error}). 다시 시도해 주세요.",
+        "run_failed": "ObsidianLM 실행에 실패했습니다 (오류: {error}). 다시 시도해 주세요.",
         "models_deleted": "모델 {model}이 삭제되었습니다",
         "no_models": "모델 {model}을 찾을 수 없습니다",
         "model_pull_canceled": "모델 가져오기가 취소되었습니다"
@@ -66,19 +66,19 @@
         "delete": "채팅 기록 삭제",
         "toggle_papa": "노트와 대화하기",
         "toggle_llm": "기본 LLM과 대화하기",
-        "stop": "Smart Second Brain 정지",
-        "send": "Smart Second Brain 실행",
+        "stop": "ObsidianLM 정지",
+        "send": "ObsidianLM 실행",
         "retry_error": "오류가 발생했습니다. 초기화를 다시 시도하세요",
         "reinitialize": "재초기화, 설정 변경됨",
-        "input_placeholder": "Smart Second Brain과 대화하기..."
+        "input_placeholder": "ObsidianLM과 대화하기..."
     },
     "onboarding": {
-        "welcome_msg": "Smart Second Brain에 오신 것을 환영합니다! 노트에서 정보를 찾고 처리하는 데 도움을 주는 개인 AI 어시스턴트입니다.",
+        "welcome_msg": "ObsidianLM에 오신 것을 환영합니다! 노트에서 정보를 찾고 처리하는 데 도움을 주는 개인 AI 어시스턴트입니다.",
         "setup": "설정",
         "test": "테스트",
         "privacy_mode_note": "어시스턴트는 프라이버시 모드에서 실행됩니다. 즉, 인터넷에 연결되어 있지 않고 Ollama를 활용하여 전적으로 로컬에서 실행됩니다.",
-        "openai_mode_note": "어시스턴트는 타사 서비스를 사용하여 실행됩니다. 즉, 모든 개인 정보를 이러한 서비스와 공유해야 하며 Smart Second Brain이 ChatGPT와 같은 OpenAI의 대규모 언어 모델을 활용하기 위해 인터넷에 연결되어 있어야 합니다.",
-        "init": "Smart Second Brain 시작하기",
+        "openai_mode_note": "어시스턴트는 타사 서비스를 사용하여 실행됩니다. 즉, 모든 개인 정보를 이러한 서비스와 공유해야 하며 ObsidianLM이 ChatGPT와 같은 OpenAI의 대규모 언어 모델을 활용하기 위해 인터넷에 연결되어 있어야 합니다.",
+        "init": "ObsidianLM 시작하기",
         "init_label": "시작하기 클릭",
         "ollama": {
             "deamon": {
@@ -134,12 +134,12 @@
         "clear_label": "삭제",
         "relaunch": "재시작",
         "autostart": "자동 시작",
-        "autostart_desc": "Obsidian이 시작될 때 자동으로 Smart Second Brain을 시작합니다.",
+        "autostart_desc": "Obsidian이 시작될 때 자동으로 ObsidianLM을 시작합니다.",
         "num_docs_retrieve": "검색할 문서 수",
         "num_docs_retrieve_desc": "보관함에서 검색할 최대 문서 수입니다. 문서가 노트와 동일하지 않다는 점을 참고하세요.",
         "debugging": "디버깅",
         "langsmith_key": "LangSmith API 키",
-        "langsmith_key_desc": "Smart Second Brain의 내부를 추적 및 평가하려면 Langsmith API 키를 제공하세요.",
+        "langsmith_key_desc": "ObsidianLM의 내부를 추적 및 평가하려면 Langsmith API 키를 제공하세요.",
         "verbose": "개발자 콘솔 로깅",
         "verbose_desc": "개발자 콘솔에서 자세한 로깅을 활성화합니다.",
         "openai": {
@@ -182,7 +182,7 @@
         }
     },
     "quick_settings": {
-        "initialize": "Smart Second Brain 시작하기",
+        "initialize": "ObsidianLM 시작하기",
         "indexing_vault": "보관함 색인 중",
         "time_left_minutes": "약 {minutes}분 {seconds}초 남음...",
         "time_left_seconds": "약 {seconds}초 남음...",
@@ -191,13 +191,13 @@
         "resume_indexing": "색인 재개",
         "cancel_indexing": "색인 취소",
         "retry_initialization": "초기화 재시도",
-        "mode_changed": "Smart Second Brain을 다시 초기화합니다\n",
-        "reinitialize": "Smart Second Brain 재초기화",
+        "mode_changed": "ObsidianLM을 다시 초기화합니다\n",
+        "reinitialize": "ObsidianLM 재초기화",
         "chat_via": "{model}을(를) 통해 대화하기",
         "chatview": "편안한 채팅뷰",
         "similarity_threshold": "유사도",
         "creativity": "창의성",
-        "settings_changed": "설정이 변경되었습니다.\nSmart Second Brain을 재초기화하세요.",
+        "settings_changed": "설정이 변경되었습니다.\nObsidianLM을 재초기화하세요.",
         "open": "빠른 설정 열기",
         "close": "빠른 설정 닫기",
         "error": {
@@ -210,3 +210,4 @@
         "similarity": "검색된 문서가 사용자 쿼리와 얼마나 유사해야 하는지를 나타냅니다."
     }
 }
+

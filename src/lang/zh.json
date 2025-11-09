@@ -4,7 +4,7 @@
         "install": "安装"
     },
     "ribbon": {
-        "chat": "打开 S2B 聊天"
+        "chat": "打开 ObsidianLM 聊天"
     },
     "cmd": {
         "chat": "打开聊天窗口",
@@ -29,23 +29,23 @@
         "description": "您确定要使用第三方服务吗？您的个人数据将与 OpenAI 等第三方服务共享。"
     },
     "notice": {
-        "still_running": "Smart Second Brain 仍在运行。请稍候。",
-        "still_indexing": "Smart Second Brain 仍在执行索引。请稍候。",
-        "ollama_not_running": "在初始化 Smart Second Brain 之前，请确保 Ollama 正在运行。",
-        "ollama_gen_model": "Ollama 对话生成模型未安装。请在初始化 Smart Second Brain 之前安装模型。",
-        "ollama_embed_model": "Ollama 嵌入模型未安装。请在初始化 Smart Second Brain 之前安装模型。",
-        "openai_key": "在初始化 Smart Second Brain 之前，请确保您的 OpenAI API 密钥有效。",
-        "failed": "初始化 Smart Second Brain 失败 (Error: {error}) 。请重试。",
-        "failed_indexing": "将笔记索引到 Smart Second Brain 失败。请重试。",
-        "done": "Smart Second Brain 初始化成功。",
+        "still_running": "ObsidianLM 仍在运行。请稍候。",
+        "still_indexing": "ObsidianLM 仍在执行索引。请稍候。",
+        "ollama_not_running": "在初始化 ObsidianLM 之前，请确保 Ollama 正在运行。",
+        "ollama_gen_model": "Ollama 对话生成模型未安装。请在初始化 ObsidianLM 之前安装模型。",
+        "ollama_embed_model": "Ollama 嵌入模型未安装。请在初始化 ObsidianLM 之前安装模型。",
+        "openai_key": "在初始化 ObsidianLM 之前，请确保您的 OpenAI API 密钥有效。",
+        "failed": "初始化 ObsidianLM 失败 (Error: {error}) 。请重试。",
+        "failed_indexing": "将笔记索引到 ObsidianLM 失败。请重试。",
+        "done": "ObsidianLM 初始化成功。",
         "error": "发生错误。请等待错误解决。",
-        "not_initialized": "Smart Second Brain 未初始化。请先初始化。",
+        "not_initialized": "ObsidianLM 未初始化。请先初始化。",
         "plugin_data_cleared": "插件数据已清除。",
         "api_key_invalid": "API Key 无效！",
         "error_pulling_model": "从 Ollama 拉取模型失败  (Error: {error}) 。请重试。",
         "copied_to_clipboard": "已复制到剪贴板：\n{text}",
         "no_notes_retrieved": "未检索到笔记。建议降低相似度阈值。",
-        "run_failed": "运行 Smart Second Brain 失败 (Error: {error}) 。请重试。",
+        "run_failed": "运行 ObsidianLM 失败 (Error: {error}) 。请重试。",
         "models_deleted": "模型 {model} 已被删除",
         "no_models": "未找到模型 {model}",
         "model_pull_canceled": "模型拉取已取消"
@@ -66,19 +66,19 @@
         "delete": "删除聊天记录",
         "toggle_papa": "与您的笔记聊天",
         "toggle_llm": "仅与 LLM 聊天",
-        "stop": "停止 Smart Second Brain",
-        "send": "运行 Smart Second Brain",
+        "stop": "停止 ObsidianLM",
+        "send": "运行 ObsidianLM",
         "retry_error": "发生了一个错误。重试初始化",
         "reinitialize": "重新初始化，设置已更改",
-        "input_placeholder": "与 Smart Second Brain 聊天..."
+        "input_placeholder": "与 ObsidianLM 聊天..."
     },
     "onboarding": {
-        "welcome_msg": "欢迎使用 Smart Second Brain！您的个人 AI 助手，帮助您在笔记中查找和处理信息。",
+        "welcome_msg": "欢迎使用 ObsidianLM！您的个人 AI 助手，帮助您在笔记中查找和处理信息。",
         "setup": "设置",
         "test": "测试",
         "privacy_mode_note": "您的助手将在隐私模式下运行。它没有联网，以 Ollama 在本地运行。",
-        "openai_mode_note": "您的助手将使用第三方服务来运行。您将与服务商共享个人信息，您的 Smart Second Brain 需要联网使用 OpenAI 的 LLMs，如 ChatGPT。",
-        "init": "开启 Smart Second Brain",
+        "openai_mode_note": "您的助手将使用第三方服务来运行。您将与服务商共享个人信息，您的 ObsidianLM 需要联网使用 OpenAI 的 LLMs，如 ChatGPT。",
+        "init": "开启 ObsidianLM",
         "init_label": "点击以开启",
         "ollama": {
             "deamon": {
@@ -134,12 +134,12 @@
         "clear_label": "清除",
         "relaunch": "重启",
         "autostart": "自启动",
-        "autostart_desc": "Obsidian 开启后，自动运行 Smart Second Brain。",
+        "autostart_desc": "Obsidian 开启后，自动运行 ObsidianLM。",
         "num_docs_retrieve": "检索 (retrieve) 文档数",
         "num_docs_retrieve_desc": "仓库中每次允许检索的最大文档数。注意，文档 (本插件索引的笔记片段) 不等同于笔记。",
         "debugging": "调试",
         "langsmith_key": "LangSmith API Key",
-        "langsmith_key_desc": "如需跟踪和评估您的 Smart Second Brain 的内部情况，请提供 LangSmith API Key。",
+        "langsmith_key_desc": "如需跟踪和评估您的 ObsidianLM 的内部情况，请提供 LangSmith API Key。",
         "verbose": "开发者控制台日志",
         "verbose_desc": "在 Developer Console 中启用详细日志记录。",
         "openai": {
@@ -182,7 +182,7 @@
         }
     },
     "quick_settings": {
-        "initialize": "启动 Smart Second Brain",
+        "initialize": "启动 ObsidianLM",
         "indexing_vault": "索引仓库",
         "time_left_minutes": "约剩余 {minutes} 分 {seconds} 秒...",
         "time_left_seconds": "约剩余 {seconds} 秒...",
@@ -191,13 +191,13 @@
         "resume_indexing": "恢复索引",
         "cancel_indexing": "取消索引",
         "retry_initialization": "重试初始化",
-        "mode_changed": "重新初始化 Smart Second Brain \n使用以下模型 ",
-        "reinitialize": "重新初始化 Smart Second Brain",
+        "mode_changed": "重新初始化 ObsidianLM \n使用以下模型 ",
+        "reinitialize": "重新初始化 ObsidianLM",
         "chat_via": "通过 {model} 聊天",
         "chatview": "Comfy 视图",
         "similarity_threshold": "相似度",
         "creativity": "创意",
-        "settings_changed": "设置已更改。\n重新初始化 Smart Second Brain。",
+        "settings_changed": "设置已更改。\n重新初始化 ObsidianLM。",
         "open": "打开快速设置",
         "close": "关闭快速设置",
         "error": {

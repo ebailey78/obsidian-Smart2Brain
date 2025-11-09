@@ -1,7 +1,7 @@
 # Configuration Guide
 
 ## Feature Flags
-- **New Retrieval + Chat Runtime (beta)** (`Settings → Advanced`): when enabled, chat requests flow through the Orama-based RAG stack instead of the legacy papa-ts pipeline. Toggle requires a re-initialisation (`Reinitialize Smart Second Brain`) so the vault can be indexed.
+- **New Retrieval + Chat Runtime (beta)** (`Settings → Advanced`): when enabled, chat requests flow through the Orama-based RAG stack instead of the legacy papa-ts pipeline. Toggle requires a re-initialisation (`Reinitialize ObsidianLM`) so the vault can be indexed.
 
 ## Provider Settings
 - Located under the beta runtime toggle. Choose between **OpenAI**, **Ollama**, or **LM Studio**.
@@ -23,7 +23,7 @@ Use the **Validate provider** button after editing credentials or URLs to ensure
 - Progress for the beta index temporarily reuses the global indexing progress indicator; it resets to `0%` once indexing completes.
 
 ## Persistence (beta runtime)
-- Enable **Persist beta index** in the settings to write two files under `.obsidian/plugins/smart-second-brain/beta-runtime/`:
+- Enable **Persist beta index** in the settings to write two files under `.obsidian/plugins/obsidianlm/beta-runtime/`:
   - `orama.index.json` – serialized Orama vector store.
   - `jobs.meta.json` – incremental indexer metadata (per-doc chunk hashes).
 - Persistence uses atomic temp files; disabling the toggle keeps everything in-memory and deletes the files on rebuild.
@@ -34,5 +34,5 @@ Use the **Validate provider** button after editing credentials or URLs to ensure
 - Temperature per provider is configurable under its section (defaults to `0.2`).
 
 ## Storage
-- Legacy papa-ts vector stores remain under `.obsidian/plugins/smart-second-brain/vectorstores`.
+- Legacy papa-ts vector stores remain under `.obsidian/plugins/obsidianlm/vectorstores`.
 - The beta runtime presently keeps its Orama index in memory for the session; persistence to disk will be added in a future milestone.

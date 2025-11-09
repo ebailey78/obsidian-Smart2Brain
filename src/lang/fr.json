@@ -4,7 +4,7 @@
       "install": "Installer"
     },
     "ribbon": {
-      "chat": "Ouvrir le chat S2B"
+      "chat": "Ouvrir le chat ObsidianLM"
     },
     "cmd": {
       "chat": "Ouvrir le chat",
@@ -29,23 +29,23 @@
       "description": "Êtes-vous sûr de vouloir exécuter via des tiers ? Vos données personnelles seront partagées avec des services tiers comme OpenAI."
     },
     "notice": {
-      "still_running": "Smart Second Brain est toujours en cours d'exécution. Veuillez patienter.",
-      "still_indexing": "Smart Second Brain est toujours en cours d'indexation. Veuillez patienter.",
-      "ollama_not_running": "Veuillez vous assurer qu'Ollama est en cours d'exécution avant d'initialiser Smart Second Brain.",
-      "ollama_gen_model": "Modèle Ollama non installé. Veuillez installer le modèle avant d'initialiser Smart Second Brain.",
-      "ollama_embed_model": "Modèle Ollama non installé. Veuillez installer le modèle avant d'initialiser Smart Second Brain.",
-      "openai_key": "Veuillez vous assurer que votre clé API OpenAI est valide avant d'initialiser Smart Second Brain.",
-      "failed": "Échec de l'initialisation de Smart Second Brain (Erreur : {error}). Veuillez réessayer.",
-      "failed_indexing": "Échec de l'indexation des notes dans votre Smart Second Brain. Veuillez réessayer.",
-      "done": "Smart Second Brain initialisé.",
+      "still_running": "ObsidianLM est toujours en cours d'exécution. Veuillez patienter.",
+      "still_indexing": "ObsidianLM est toujours en cours d'indexation. Veuillez patienter.",
+      "ollama_not_running": "Veuillez vous assurer qu'Ollama est en cours d'exécution avant d'initialiser ObsidianLM.",
+      "ollama_gen_model": "Modèle Ollama non installé. Veuillez installer le modèle avant d'initialiser ObsidianLM.",
+      "ollama_embed_model": "Modèle Ollama non installé. Veuillez installer le modèle avant d'initialiser ObsidianLM.",
+      "openai_key": "Veuillez vous assurer que votre clé API OpenAI est valide avant d'initialiser ObsidianLM.",
+      "failed": "Échec de l'initialisation de ObsidianLM (Erreur : {error}). Veuillez réessayer.",
+      "failed_indexing": "Échec de l'indexation des notes dans votre ObsidianLM. Veuillez réessayer.",
+      "done": "ObsidianLM initialisé.",
       "error": "Une erreur est survenue. Veuillez attendre que l'erreur soit résolue.",
-      "not_initialized": "Smart Second Brain non initialisé. Veuillez initialiser d'abord.",
+      "not_initialized": "ObsidianLM non initialisé. Veuillez initialiser d'abord.",
       "plugin_data_cleared": "Données du plugin effacées.",
       "api_key_invalid": "La clé API n'est pas valide !",
       "error_pulling_model": "Échec de la récupération du modèle depuis Ollama (Erreur : {error}). Veuillez réessayer.",
       "copied_to_clipboard": "Copié dans le presse-papiers :\n{text}",
       "no_notes_retrieved": "Aucune note récupérée. Peut-être baisser le seuil de similarité.",
-      "run_failed": "Échec de l'exécution de Smart Second Brain (Erreur : {error}). Veuillez réessayer.",
+      "run_failed": "Échec de l'exécution de ObsidianLM (Erreur : {error}). Veuillez réessayer.",
       "models_deleted": "Le modèle {model} a été supprimé",
       "no_models": "Le modèle {model} n'a pas été trouvé",
       "model_pull_canceled": "Annulation de la récupération du modèle"
@@ -66,19 +66,19 @@
       "delete": "Supprimer l'historique du chat",
       "toggle_papa": "Discuter avec vos notes",
       "toggle_llm": "Discuter avec un LLM simple",
-      "stop": "Arrêter votre Smart Second Brain",
-      "send": "Exécuter votre Smart Second Brain",
+      "stop": "Arrêter votre ObsidianLM",
+      "send": "Exécuter votre ObsidianLM",
       "retry_error": "Une erreur est survenue. Réessayez l'initialisation",
       "reinitialize": "Réinitialiser, les paramètres ont changé",
-      "input_placeholder": "Discutez avec votre Smart Second Brain..."
+      "input_placeholder": "Discutez avec votre ObsidianLM..."
     },
     "onboarding": {
-      "welcome_msg": "Bienvenue dans votre Smart Second Brain ! Votre assistant personnel IA qui vous aide à trouver et traiter les informations dans vos notes.",
+      "welcome_msg": "Bienvenue dans votre ObsidianLM ! Votre assistant personnel IA qui vous aide à trouver et traiter les informations dans vos notes.",
       "setup": "Configuration",
       "test": "Test",
       "privacy_mode_note": "Votre assistant fonctionnera en mode privé. Cela signifie qu'il n'est pas connecté à Internet et fonctionne entièrement localement en utilisant Ollama.",
-      "openai_mode_note": "Votre assistant utilisera des services tiers pour fonctionner. Cela signifie que vous devrez partager toutes vos informations personnelles avec ces services et que votre Smart Second Brain doit être connecté à Internet pour utiliser les grands modèles de langage d'OpenAI comme ChatGPT.",
-      "init": "Démarrer votre Smart Second Brain",
+      "openai_mode_note": "Votre assistant utilisera des services tiers pour fonctionner. Cela signifie que vous devrez partager toutes vos informations personnelles avec ces services et que votre ObsidianLM doit être connecté à Internet pour utiliser les grands modèles de langage d'OpenAI comme ChatGPT.",
+      "init": "Démarrer votre ObsidianLM",
       "init_label": "Cliquez pour démarrer",
       "ollama": {
         "deamon": {
@@ -134,12 +134,12 @@
       "clear_label": "Effacer",
       "relaunch": "Relancer",
       "autostart": "Démarrage automatique",
-      "autostart_desc": "Démarrer automatiquement le Smart Second Brain lorsque Obsidian démarre.",
+      "autostart_desc": "Démarrer automatiquement le ObsidianLM lorsque Obsidian démarre.",
       "num_docs_retrieve": "Documents à récupérer",
       "num_docs_retrieve_desc": "Le nombre maximal de documents à récupérer de votre coffre. Notez que les documents ne sont pas équivalents aux notes.",
       "debugging": "Débogage",
       "langsmith_key": "Clé API Langsmith",
-      "langsmith_key_desc": "Fournissez une clé API Langsmith si vous souhaitez tracer et évaluer les mécanismes internes de votre Smart Second Brain.",
+      "langsmith_key_desc": "Fournissez une clé API Langsmith si vous souhaitez tracer et évaluer les mécanismes internes de votre ObsidianLM.",
       "verbose": "Journalisation détaillée de la console développeur",
       "verbose_desc": "Activer la journalisation détaillée dans la console développeur.",
       "openai": {
@@ -182,7 +182,7 @@
       }
     },
     "quick_settings": {
-      "initialize": "Démarrer votre Smart Second Brain",
+      "initialize": "Démarrer votre ObsidianLM",
       "indexing_vault": "Indexation du coffre",
       "time_left_minutes": "Environ {minutes}min {seconds}s restants...",
       "time_left_seconds": "Environ {seconds}s restants...",
@@ -191,13 +191,13 @@
       "resume_indexing": "Reprendre l'indexation",
       "cancel_indexing": "Annuler l'indexation",
       "retry_initialization": "Réessayer l'initialisation",
-      "mode_changed": "Réinitialiser Smart Second Brain \navec ",
-      "reinitialize": "Réinitialiser Smart Second Brain",
+      "mode_changed": "Réinitialiser ObsidianLM \navec ",
+      "reinitialize": "Réinitialiser ObsidianLM",
       "chat_via": "Discuter via {model}",
       "chatview": "Vue de chat confortable",
       "similarity_threshold": "Similarité",
       "creativity": "Créativité",
-      "settings_changed": "Paramètres modifiés.\nRéinitialiser Smart Second Brain.",
+      "settings_changed": "Paramètres modifiés.\nRéinitialiser ObsidianLM.",
       "open": "Ouvrir les paramètres rapides",
       "close": "Fermer les paramètres rapides",
       "error": {
