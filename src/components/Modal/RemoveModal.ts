@@ -10,9 +10,6 @@ export class RemoveModal extends Modal {
     onOpen() {
         new RemoveComponent({
             target: this.contentEl,
-            props: {
-                modal: this,
-            },
         });
     }
 

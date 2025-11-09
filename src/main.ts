@@ -4,7 +4,7 @@ import { LogLvl, Prompts, type Language, type OllamaEmbedModel, type OllamaGenMo
 import { get } from 'svelte/store';
 import { _ } from 'svelte-i18n';
 
-import SmartSecondBrain from './SmartSecondBrain';
+import SmartSecondBrain, { type BetaRuntimeIndexInfo } from './SmartSecondBrain';
 import { ConfirmModal } from './components/Settings/ConfirmModal';
 import { PullModal } from './components/Modal/PullModal';
 import './lang/i18n';
@@ -15,6 +15,8 @@ import { ChatView, VIEW_TYPE_CHAT } from './views/Chat';
 import { SetupView, VIEW_TYPE_SETUP } from './views/Onboarding';
 import SettingsTab from './views/Settings';
 import { RemoveModal } from './components/Modal/RemoveModal';
+import { LocalTextIngestModal } from './features/ingest/text/LocalTextIngestModal';
+import { LocalTextIngestService } from './features/ingest/text/LocalTextIngestService';
 
 export interface PluginData {
     isChatComfy: boolean;
@@ -35,6 +37,27 @@ export interface PluginData {
     isOnboarded: boolean;
     hideIncognitoWarning: boolean;
     isAutostart: boolean;
+    enableAutoTagAndLink: boolean;
+    betaPersistIndex: boolean;
+    betaRuntimeIndexInfo?: BetaRuntimeIndexInfo;
+    newRuntimeEnabled: boolean;
+    newRuntimeProvider: 'openai' | 'ollama' | 'lmstudio';
+    newRuntimeOpenAI: {
+        baseUrl: string;
+        apiKey: string;
+        model: string;
+        temperature: number;
+    };
+    newRuntimeOllama: {
+        baseUrl: string;
+        model: string;
+        temperature: number;
+    };
+    newRuntimeLMStudio: {
+        baseUrl: string;
+        model: string;
+        temperature: number;
+    };
 }
 
 export type PluginDataKey = keyof PluginData;
@@ -72,12 +95,34 @@ export const DEFAULT_SETTINGS: Partial<PluginData> = {
     isOnboarded: false,
     hideIncognitoWarning: false,
     isAutostart: false,
+    enableAutoTagAndLink: false,
+    betaPersistIndex: false,
+    betaRuntimeIndexInfo: {},
+    newRuntimeEnabled: false,
+    newRuntimeProvider: 'openai',
+    newRuntimeOpenAI: {
+        baseUrl: 'https://api.openai.com/v1',
+        apiKey: '',
+        model: 'gpt-4o-mini',
+        temperature: 0.2,
+    },
+    newRuntimeOllama: {
+        baseUrl: 'http://localhost:11434',
+        model: 'llama2',
+        temperature: 0.2,
+    },
+    newRuntimeLMStudio: {
+        baseUrl: 'http://localhost:1234/v1',
+        model: 'mxbai-embed-large',
+        temperature: 0.2,
+    },
 };
 
 export default class SecondBrainPlugin extends Plugin {
     setupView: SetupView;
     chatView: ChatView;
     s2b: SmartSecondBrain;
+    localTextIngestService: LocalTextIngestService;
     leaf: WorkspaceLeaf;
     private isChatAcivatedFromRibbon = false; // workaround for a bug where the chat view is activated twice through monkey patching
     private autoSaveTimer: number;
@@ -95,6 +140,7 @@ export default class SecondBrainPlugin extends Plugin {
         const t = get(_);
         await this.loadSettings();
         this.s2b = new SmartSecondBrain(this.app, this.manifest.dir);
+        this.localTextIngestService = new LocalTextIngestService(this.app, this.s2b);
         Log.setLogLevel(get(data).isVerbose ? LogLvl.DEBUG : LogLvl.DISABLED);
 
         this.app.workspace.onLayoutReady(() => {
@@ -151,6 +197,27 @@ export default class SecondBrainPlugin extends Plugin {
         this.addCommand({ id: 'pull-model', name: t('cmd.pull_model'), icon: 'arrow-down-to-line', callback: () => new PullModal(this.app).open() });
 
         this.addCommand({ id: 'remove-model', name: t('cmd.remove_model'), icon: 'trash', callback: () => new RemoveModal(this.app).open() });
+
+        this.addCommand({
+            id: 'ingest-local-text',
+            name: t('cmd.ingest_txt'),
+            icon: 'file-up',
+            callback: () =>
+                new LocalTextIngestModal(this.app, async (options) => {
+                    try {
+                        const notePath = await this.localTextIngestService.ingest(options);
+                        new Notice(t('notice.ingest_txt_success', { values: { path: notePath } }), 4000);
+                    } catch (error) {
+                        Log.error(error);
+                        new Notice(
+                            t('notice.ingest_txt_error', {
+                                values: { error: error instanceof Error ? error.message : String(error) },
+                            }),
+                            4000
+                        );
+                    }
+                }).open(),
+        });
 
         this.addSettingTab(new SettingsTab(this.app, this));
 
@@ -245,16 +312,17 @@ export default class SecondBrainPlugin extends Plugin {
                 setViewState(next) {
                     // eslint-disable-next-line @typescript-eslint/no-explicit-any
                     return function (state: ViewState, ...rest: any[]) {
+                        const filePath = typeof state.state?.file === 'string' ? state.state.file : undefined;
                         if (
                             // If we have a markdown file
                             state.type === 'markdown' &&
-                            state.state?.file
+                            filePath
                         ) {
                             // Then check for the chat frontMatterKey
                             // const cache = self.app.metadataCache.getCache(state.state.file);
 
                             // if (cache?.frontmatter && cache.frontmatter['second-brain-chat']) {
-                            if (state.state.file.startsWith(get(data).targetFolder)) {
+                            if (filePath.startsWith(get(data).targetFolder)) {
                                 // If we have it, force the view type to be chat
                                 const newState = {
                                     ...state,

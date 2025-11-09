@@ -5,14 +5,55 @@ import { wildTest } from './components/Settings/FuzzyModal';
 import { isOllamaRunning, getOllamaModels } from './controller/Ollama';
 import { isAPIKeyValid } from './controller/OpenAI';
 import Log, { LogLvl } from './logging';
-import { data, papaState, errorState, papaIndexingProgress, chatHistory, serializeChatHistory, runState, runContent, papaIndexingTimeLeft } from './store';
+import {
+    data,
+    papaState,
+    errorState,
+    papaIndexingProgress,
+    chatHistory,
+    serializeChatHistory,
+    runState,
+    runContent,
+    papaIndexingTimeLeft,
+} from './store';
 import { _ } from 'svelte-i18n';
+import type { IndexedDocument } from './core/indexing/types';
+import { IncrementalIndexer } from './core/indexing/incrementalIndexer';
+import { OramaIndex } from './core/index/OramaIndex';
+import { OpenAIEmbeddingsProvider } from './core/embeddings/providers/OpenAIEmbeddingsProvider';
+import { OllamaEmbeddingsProvider } from './core/embeddings/providers/OllamaEmbeddingsProvider';
+import { LMStudioEmbeddingsProvider } from './core/embeddings/providers/LMStudioEmbeddingsProvider';
+import type { EmbeddingsProvider } from './core/embeddings/EmbeddingsProvider';
+import { Retriever } from './core/retrieval/retriever';
+import { NewRuntime } from './runtime/chat/NewRuntime';
+import type { LLMClient } from './llm/clients/LLMClient';
+import { OpenAIClient } from './llm/clients/OpenAIClient';
+import { OllamaClient } from './llm/clients/OllamaClient';
+import { LMStudioClient } from './llm/clients/LMStudioClient';
+import { promises as fs } from 'fs';
+
+export interface BetaRuntimeIndexInfo {
+    lastPersistedAt?: number;
+    modelId?: string;
+    hydratedFromDisk?: boolean;
+    lastStatus?: string;
+}
 
 export default class SmartSecondBrain {
     private papa: Papa;
     private app: App;
     private needsToSaveVectorStoreData = false;
     private pluginDir: string;
+    private betaIndex?: OramaIndex;
+    private betaIndexer?: IncrementalIndexer;
+    private betaEmbeddings?: EmbeddingsProvider;
+    private betaRetriever?: Retriever;
+    private betaRuntime?: NewRuntime;
+    private betaLLM?: LLMClient;
+    private betaAbortController?: AbortController;
+    private betaIndexReady = false;
+    private isBuildingBetaIndex = false;
+    private readonly betaSchemaVersion = '1';
 
     constructor(app: App, pluginDir: string) {
         this.app = app;
@@ -71,6 +112,13 @@ export default class SmartSecondBrain {
             if (await this.app.vault.adapter.exists(this.getVectorStoreFile())) {
                 const vectorStoreData = await this.app.vault.adapter.readBinary(this.getVectorStoreFile());
                 await this.papa.load(vectorStoreData);
+            }
+        }
+        if (get(data).newRuntimeEnabled) {
+            try {
+                await this.ensureNewRuntimeReady();
+            } catch (error) {
+                Log.error('Failed to prepare beta runtime', error);
             }
         }
         const mdFiles = this.app.vault.getMarkdownFiles();
@@ -138,6 +186,10 @@ export default class SmartSecondBrain {
     }
 
     async runPapa() {
+        if (get(data).newRuntimeEnabled) {
+            await this.runNewRuntime();
+            return;
+        }
         papaState.set('running');
         try {
             const cH = get(chatHistory);
@@ -154,13 +206,207 @@ export default class SmartSecondBrain {
             }
         } catch (error) {
             const errorMsg = get(_)('notice.run_failed', { values: { error } });
-            // Log.error(errorMsg);
             runContent.set(errorMsg);
-            // papaState.set('error');
-            // errorState.set('run-failed');
             new Notice(errorMsg, 4000);
         }
         papaState.set('idle');
+    }
+
+    private async runNewRuntime() {
+        papaState.set('running');
+        runState.set('retrieving');
+        runContent.set('');
+        try {
+            await this.ensureNewRuntimeReady();
+            if (!this.betaRuntime) throw new Error('Beta runtime is not initialized.');
+            const cH = get(chatHistory);
+            const userQuery = cH[cH.length - 1]?.content ?? '';
+            const controller = new AbortController();
+            this.betaAbortController = controller;
+            const runtimeOptions = this.getRuntimeOptions(controller);
+            let buffer = '';
+            for await (const event of this.betaRuntime.run(userQuery, runtimeOptions)) {
+                if (event.type === 'status') {
+                    runState.set(event.status === 'retrieving' ? 'retrieving' : 'generating');
+                    if (event.status === 'retrieving') runContent.set('0');
+                } else if (event.type === 'token') {
+                    if (buffer === '') runState.set('generating');
+                    buffer += event.token;
+                    runContent.set(buffer);
+                } else if (event.type === 'complete') {
+                    runState.set('stopped');
+                    buffer = event.content;
+                    runContent.set(buffer);
+                }
+            }
+        } catch (error) {
+            const errorMsg = get(_)('notice.run_failed', { values: { error } });
+            runState.set('stopped');
+            runContent.set(errorMsg);
+            new Notice(errorMsg, 4000);
+        } finally {
+            this.betaAbortController = undefined;
+            papaState.set('idle');
+        }
+    }
+
+    private getRuntimeOptions(controller: AbortController) {
+        const d = get(data);
+        const provider = d.newRuntimeProvider;
+        const language = d.assistantLanguage;
+        const model =
+            provider === 'openai'
+                ? d.newRuntimeOpenAI.model
+                : provider === 'ollama'
+                  ? d.newRuntimeOllama.model
+                  : d.newRuntimeLMStudio.model;
+        const temperature =
+            provider === 'openai'
+                ? d.newRuntimeOpenAI.temperature
+                : provider === 'ollama'
+                  ? d.newRuntimeOllama.temperature
+                  : d.newRuntimeLMStudio.temperature;
+        return {
+            mode: 'qa',
+            k: d.openAIEmbedModel.k ?? 5,
+            signal: controller.signal,
+            language,
+            model,
+            temperature,
+        } as const;
+    }
+
+    private async ensureNewRuntimeReady() {
+        if (!get(data).newRuntimeEnabled) return;
+        const paths = this.getBetaPaths();
+        if (!this.betaIndex) this.betaIndex = new OramaIndex({ name: 's2b-runtime', storagePath: paths.indexFile });
+        else this.betaIndex.setStoragePath(paths.indexFile);
+        if (!this.betaEmbeddings || !this.betaIndexer) {
+            this.betaEmbeddings = this.createEmbeddingsProvider();
+            this.betaIndexer = new IncrementalIndexer(this.betaEmbeddings, this.betaIndex, {
+                persistence: {
+                    metaPath: paths.metaFile,
+                    schemaVersion: this.betaSchemaVersion,
+                    modelId: this.getEmbeddingSignature(),
+                },
+            });
+        }
+        if (!this.betaRetriever) this.betaRetriever = new Retriever(this.betaEmbeddings, this.betaIndex);
+        if (!this.betaLLM) this.betaLLM = this.createLLMClient();
+        if (!this.betaRuntime && this.betaRetriever && this.betaLLM) {
+            this.betaRuntime = new NewRuntime(this.betaRetriever, this.betaLLM);
+        }
+        if (!this.betaIndexReady && get(data).betaPersistIndex) {
+            this.betaIndexReady = await this.loadBetaIndexFromDisk();
+        }
+        if (!this.betaIndexReady && !this.isBuildingBetaIndex) {
+            await this.buildBetaIndex();
+        }
+    }
+
+    private createEmbeddingsProvider(): EmbeddingsProvider {
+        const d = get(data);
+        switch (d.newRuntimeProvider) {
+            case 'openai':
+                if (!d.newRuntimeOpenAI.apiKey) throw new Error('OpenAI API key missing for beta runtime.');
+                return new OpenAIEmbeddingsProvider({
+                    apiKey: d.newRuntimeOpenAI.apiKey,
+                    baseUrl: d.newRuntimeOpenAI.baseUrl,
+                });
+            case 'ollama':
+                return new OllamaEmbeddingsProvider({
+                    baseUrl: d.newRuntimeOllama.baseUrl,
+                    model: d.newRuntimeOllama.model,
+                });
+            case 'lmstudio':
+            default:
+                return new LMStudioEmbeddingsProvider({
+                    baseUrl: d.newRuntimeLMStudio.baseUrl,
+                    model: d.newRuntimeLMStudio.model,
+                });
+        }
+    }
+
+    private createLLMClient(): LLMClient {
+        const d = get(data);
+        switch (d.newRuntimeProvider) {
+            case 'openai':
+                if (!d.newRuntimeOpenAI.apiKey) throw new Error('OpenAI API key missing for beta runtime.');
+                return new OpenAIClient({
+                    apiKey: d.newRuntimeOpenAI.apiKey,
+                    baseUrl: d.newRuntimeOpenAI.baseUrl,
+                });
+            case 'ollama':
+                return new OllamaClient({ baseUrl: d.newRuntimeOllama.baseUrl });
+            case 'lmstudio':
+            default:
+                return new LMStudioClient({ baseUrl: d.newRuntimeLMStudio.baseUrl });
+        }
+    }
+
+    private async buildBetaIndex(forceStatus = false) {
+        if (!this.betaIndexer) return;
+        this.isBuildingBetaIndex = true;
+        try {
+            const files = this.app.vault.getMarkdownFiles().filter((file) => {
+                for (const exclude of get(data).excludeFF) if (wildTest(exclude, file.path)) return false;
+                return file.extension === 'md';
+            });
+            let processed = 0;
+            for (const file of files) {
+                const doc = await this.toIndexedDocument(file);
+                if (!doc) continue;
+                await this.betaIndexer.indexDocument(doc);
+                processed += 1;
+                papaIndexingProgress.set(Math.round((processed / files.length) * 100));
+            }
+            this.betaIndexReady = true;
+            if (get(data).betaPersistIndex) await this.persistBetaIndex('build');
+            this.updateBetaRuntimeInfo({
+                lastStatus: forceStatus ? 'Rebuilt index' : 'Indexed vault',
+                modelId: this.betaIndexer.getModelId(),
+            });
+        } catch (error) {
+            Log.error('Failed to build beta index', error);
+            this.updateBetaRuntimeInfo({ lastStatus: 'Index build failed' });
+        } finally {
+            papaIndexingProgress.set(0);
+            this.isBuildingBetaIndex = false;
+        }
+    }
+
+    private async toIndexedDocument(file: TFile): Promise<IndexedDocument | null> {
+        if (file.extension !== 'md') return null;
+        const content = await this.app.vault.cachedRead(file);
+        const cache = this.app.metadataCache.getFileCache(file);
+        const tags = new Set<string>();
+        cache?.tags?.forEach((tag) => tags.add(tag.tag.replace(/^#/, '')));
+        const frontmatterTags = cache?.frontmatter?.tags;
+        if (Array.isArray(frontmatterTags)) {
+            frontmatterTags.forEach((tag) => {
+                if (typeof tag === 'string') tags.add(tag.replace(/^#/, ''));
+            });
+        } else if (typeof frontmatterTags === 'string') {
+            tags.add(frontmatterTags.replace(/^#/, ''));
+        }
+        return {
+            docId: file.path,
+            path: file.path,
+            title: file.basename,
+            content,
+            tags: Array.from(tags),
+            sourceType: 'note',
+            updatedAt: file.stat.mtime,
+        };
+    }
+
+    private async indexFileForNewRuntime(file: TFile) {
+        if (!get(data).newRuntimeEnabled || !this.betaIndexer) return;
+        const doc = await this.toIndexedDocument(file);
+        if (!doc) return;
+        await this.betaIndexer.indexDocument(doc);
+        this.betaIndexReady = true;
+        if (get(data).betaPersistIndex) await this.persistBetaIndex('file-change');
     }
 
     async createFilenameForChat() {
@@ -192,6 +438,7 @@ export default class SmartSecondBrain {
         const docs = await obsidianDocumentLoader(this.app, [file]);
         this.papa.embedDocuments(docs, 'byFile');
         this.needsToSaveVectorStoreData = true;
+        await this.indexFileForNewRuntime(file);
     }
     async onFileDelete(file: TFile) {
         if (!this.papa) return;
@@ -199,6 +446,10 @@ export default class SmartSecondBrain {
         const docs = await obsidianDocumentLoader(this.app, [file]);
         this.papa.deleteDocuments({ docs });
         this.needsToSaveVectorStoreData = true;
+        if (get(data).newRuntimeEnabled) {
+            await this.betaIndex?.delete({ docIds: [file.path] });
+            if (get(data).betaPersistIndex) await this.persistBetaIndex('file-delete');
+        }
     }
     async onFileRename(file: TFile, oldPath: string) {
         if (!this.papa) return;
@@ -207,6 +458,10 @@ export default class SmartSecondBrain {
         const docs = await obsidianDocumentLoader(this.app, [file]);
         this.papa.embedDocuments(docs, 'byFile');
         this.needsToSaveVectorStoreData = true;
+        if (get(data).newRuntimeEnabled) {
+            await this.betaIndex?.delete({ docIds: [oldPath] });
+            await this.indexFileForNewRuntime(file);
+        }
     }
 
     setSimilarityThreshold(value: number) {
@@ -228,5 +483,117 @@ export default class SmartSecondBrain {
 
     setTracer(langchainKey: string) {
         if (this.papa) this.papa.setTracer(langchainKey);
+    }
+
+    async rebuildBetaRuntimeIndex() {
+        await this.deleteBetaPersistence();
+        this.betaIndexReady = false;
+        await this.buildBetaIndex(true);
+        new Notice(get(_)(`notice.beta_rebuild_complete`), 4000);
+    }
+
+    async persistBetaRuntimeIndex() {
+        try {
+            await this.persistBetaIndex('manual', false);
+            new Notice(get(_)(`notice.beta_persist_saved`), 3000);
+        } catch (error) {
+            new Notice(
+                get(_)(`notice.beta_persist_failed`, { values: { error: error instanceof Error ? error.message : error } }),
+                4000
+            );
+        }
+    }
+
+    private getBetaPaths() {
+        const dir = normalizePath(this.pluginDir + '/beta-runtime');
+        return {
+            dir,
+            indexFile: normalizePath(dir + '/orama.index.json'),
+            metaFile: normalizePath(dir + '/jobs.meta.json'),
+        };
+    }
+
+    private async loadBetaIndexFromDisk(): Promise<boolean> {
+        if (!this.betaIndex || !this.betaIndexer) return false;
+        const { indexFile, metaFile } = this.getBetaPaths();
+        const [indexExists, metaExists] = await Promise.all([this.fileExists(indexFile), this.fileExists(metaFile)]);
+        if (!indexExists || !metaExists) {
+            this.updateBetaRuntimeInfo({ lastStatus: 'No persisted index found', hydratedFromDisk: false });
+            return false;
+        }
+        const loadedIndex = await this.betaIndex.loadFromFile(indexFile);
+        if (!loadedIndex) {
+            this.updateBetaRuntimeInfo({ lastStatus: 'Failed to load index snapshot', hydratedFromDisk: false });
+            return false;
+        }
+        const hydratedMeta = await this.betaIndexer.hydrateFromDisk();
+        if (!hydratedMeta) {
+            this.updateBetaRuntimeInfo({ lastStatus: 'Meta mismatch - rebuild required', hydratedFromDisk: false });
+            return false;
+        }
+        this.updateBetaRuntimeInfo({
+            hydratedFromDisk: true,
+            lastStatus: 'Restored from disk',
+            modelId: this.betaIndexer.getModelId(),
+        });
+        return true;
+    }
+
+    private getEmbeddingSignature() {
+        const d = get(data);
+        switch (d.newRuntimeProvider) {
+            case 'ollama':
+                return `ollama:${d.newRuntimeOllama.model}`;
+            case 'lmstudio':
+                return `lmstudio:${d.newRuntimeLMStudio.model}`;
+            case 'openai':
+            default:
+                return `openai:${d.newRuntimeOpenAI.model}`;
+        }
+    }
+
+    private updateBetaRuntimeInfo(update: Partial<BetaRuntimeIndexInfo>) {
+        data.update((current) => {
+            current.betaRuntimeIndexInfo = { ...(current.betaRuntimeIndexInfo ?? {}), ...update };
+            return current;
+        });
+    }
+
+    private async persistBetaIndex(reason: string, suppressErrors = true): Promise<boolean> {
+        if (!get(data).betaPersistIndex) return false;
+        if (!this.betaIndex || !this.betaIndexer) return false;
+        try {
+            await this.betaIndex.saveToFile();
+            await this.betaIndexer.persistMeta();
+            this.updateBetaRuntimeInfo({
+                lastPersistedAt: Date.now(),
+                modelId: this.betaIndexer.getModelId(),
+                hydratedFromDisk: false,
+                lastStatus: `Persisted (${reason})`,
+            });
+            return true;
+        } catch (error) {
+            Log.error('Failed to persist beta index', error);
+            this.updateBetaRuntimeInfo({ lastStatus: 'Persist failed' });
+            if (!suppressErrors) throw error;
+            return false;
+        }
+    }
+
+    private async deleteBetaPersistence() {
+        const { indexFile, metaFile } = this.getBetaPaths();
+        await Promise.all([
+            fs.rm(indexFile, { force: true }).catch(() => null),
+            fs.rm(metaFile, { force: true }).catch(() => null),
+        ]);
+    }
+
+    private async fileExists(path: string) {
+        try {
+            await fs.access(path);
+            return true;
+        } catch (error) {
+            return false;
+        }
     }
 }

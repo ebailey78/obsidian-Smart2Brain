@@ -10,9 +10,6 @@ export class PullModal extends Modal {
     onOpen() {
         new PullComponent({
             target: this.contentEl,
-            props: {
-                modal: this,
-            },
         });
     }
 

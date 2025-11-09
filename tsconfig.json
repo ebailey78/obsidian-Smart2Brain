@@ -7,6 +7,7 @@
         "resolveJsonModule": true,
         "allowJs": true,
         "isolatedModules": true,
+        "types": ["svelte", "vitest/globals", "node"],
         "noEmitOnError": true,
         "plugins": [
             {
@@ -17,5 +18,5 @@
             }
         ]
     },
-    "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.js", "src/**/*.svelte"]
+    "include": ["src/**/*.d.ts", "src/**/*.ts", "src/**/*.js", "src/**/*.svelte", "test/**/*.ts"]
 }

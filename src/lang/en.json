@@ -9,7 +9,8 @@
     "cmd": {
         "chat": "Open Chat",
         "pull_model": "Pull Ollama Model",
-        "remove_model": "Remove Ollama Model"
+        "remove_model": "Remove Ollama Model",
+        "ingest_txt": "Ingest local text (preview)"
     },
     "modal": {
         "dont_show": "Don't show this again",
@@ -48,7 +49,12 @@
         "run_failed": "Failed to run Smart Second Brain (Error: {error}). Please retry.",
         "models_deleted": "The Model {model} has been deleted",
         "no_models": "The model {model} was not found",
-        "model_pull_canceled": "Model pull cancelled"
+        "model_pull_canceled": "Model pull cancelled",
+        "ingest_txt_success": "Created note from text file at {path}.",
+        "ingest_txt_error": "Failed to ingest text file ({error}).",
+        "beta_rebuild_complete": "Beta runtime index rebuilt.",
+        "beta_persist_saved": "Beta runtime index saved to disk.",
+        "beta_persist_failed": "Failed to persist beta runtime index ({error})."
     },
     "chat": {
         "edit": "Edit query and regenerate answer",
@@ -135,6 +141,8 @@
         "relaunch": "Relaunch",
         "autostart": "Autostart",
         "autostart_desc": "Automatically start the Smart Second Brain when Obsidian starts.",
+        "autotag_toggle": "Auto-tag & Auto-link",
+        "autotag_toggle_desc": "Enable experimental auto-tagging and auto-linking once the feature ships (currently a no-op).",
         "num_docs_retrieve": "Documents to retrieve",
         "num_docs_retrieve_desc": "The maximum amount of documents to retrieve from your vault. Note that documents are not equivalent to notes.",
         "debugging": "Debugging",
@@ -142,6 +150,22 @@
         "langsmith_key_desc": "Provide a Langsmith API Key if you want to trace and evaluate the internals of your Smart Second Brain.",
         "verbose": "Developer Console logging",
         "verbose_desc": "Enable verbose logging in the Developer Console.",
+        "beta_runtime_toggle": "New Retrieval + Chat Runtime (beta)",
+        "beta_runtime_toggle_desc": "Stream responses using the new RAG stack backed by Orama and modular providers.",
+        "beta_provider": "Select provider",
+        "beta_validate": "Validate provider",
+        "beta_validating": "Validating…",
+        "beta_provider_valid": "Provider settings validated successfully.",
+        "beta_provider_invalid": "Validation failed ({error}).",
+        "beta_persist": "Persist beta index",
+        "beta_persist_desc": "Store the Orama index + metadata on disk so the beta runtime survives restarts.",
+        "beta_rebuild": "Rebuild beta index",
+        "beta_rebuild_desc": "Delete persisted data and re-index the vault for the beta runtime.",
+        "beta_rebuild_button": "Rebuild",
+        "beta_diag": "Beta runtime diagnostics",
+        "beta_diag_status": "Status: {status} (source: {source})",
+        "beta_diag_none": "No persisted index yet.",
+        "beta_diag_unknown": "unknown",
         "openai": {
             "desc": " ",
             "api_key": "API Key",

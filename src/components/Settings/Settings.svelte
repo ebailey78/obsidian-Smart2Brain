@@ -12,6 +12,7 @@
     import { t } from 'svelte-i18n';
     import Log from '../../logging';
     import LocalToggle from './IncognitoToggle.svelte';
+    import ProviderSettings from './ProviderSettings.svelte';
 
     let isFFOverflowingY: boolean = false;
     let isFFExpanded: boolean = false;
@@ -61,12 +62,65 @@
         if ($data.isAutostart && $papaState === 'uninitialized') $plugin.s2b.init();
         $plugin.saveSettings();
     };
+
+    const toggleAutoTagAndLink = () => {
+        $data.enableAutoTagAndLink = !$data.enableAutoTagAndLink;
+        $plugin.saveSettings();
+    };
+
+    const toggleNewRuntime = () => {
+        $data.newRuntimeEnabled = !$data.newRuntimeEnabled;
+        $plugin.saveSettings();
+        $papaState = 'settings-change';
+    };
+
+    const toggleBetaPersistence = async () => {
+        $data.betaPersistIndex = !$data.betaPersistIndex;
+        $plugin.saveSettings();
+        if ($data.betaPersistIndex) await $plugin.s2b.persistBetaRuntimeIndex();
+    };
+
+    const rebuildBetaRuntime = () => {
+        $plugin.s2b.rebuildBetaRuntimeIndex();
+    };
+
+    $: betaInfo = $data.betaRuntimeIndexInfo || {};
+    $: betaDiagText = betaInfo.lastPersistedAt
+        ? `${new Date(betaInfo.lastPersistedAt).toLocaleString()} (${betaInfo.modelId || $t('settings.beta_diag_unknown')})`
+        : $t('settings.beta_diag_none');
 </script>
 
 <!-- Autostart -->
 <SettingContainer name={$t('settings.autostart')} desc={$t('settings.autostart_desc')}>
     <ToggleComponent isEnabled={$data.isAutostart} changeFunc={changeAutostart} />
 </SettingContainer>
+<!-- Auto Tag & Link -->
+<SettingContainer name={$t('settings.autotag_toggle')} desc={$t('settings.autotag_toggle_desc')}>
+    <ToggleComponent isEnabled={$data.enableAutoTagAndLink} changeFunc={toggleAutoTagAndLink} />
+</SettingContainer>
+<!-- New Runtime Toggle -->
+<SettingContainer name={$t('settings.beta_runtime_toggle')} desc={$t('settings.beta_runtime_toggle_desc')}>
+    <ToggleComponent isEnabled={$data.newRuntimeEnabled} changeFunc={toggleNewRuntime} />
+</SettingContainer>
+{#if $data.newRuntimeEnabled}
+    <ProviderSettings />
+    <SettingContainer name={$t('settings.beta_persist')} desc={$t('settings.beta_persist_desc')}>
+        <ToggleComponent isEnabled={$data.betaPersistIndex} changeFunc={toggleBetaPersistence} />
+    </SettingContainer>
+    <SettingContainer name={$t('settings.beta_rebuild')} desc={$t('settings.beta_rebuild_desc')}>
+        <ButtonComponent buttonText={$t('settings.beta_rebuild_button')} changeFunc={rebuildBetaRuntime} />
+    </SettingContainer>
+    <SettingContainer name={$t('settings.beta_diag')} desc={betaDiagText}>
+        <div class="setting-item-description">
+            {$t('settings.beta_diag_status', {
+                values: {
+                    status: betaInfo.lastStatus || $t('settings.beta_diag_unknown'),
+                    source: betaInfo.hydratedFromDisk ? 'disk' : 'memory',
+                },
+            })}
+        </div>
+    </SettingContainer>
+{/if}
 <!-- Exclude Folders -->
 <SettingContainer name={$t('settings.excludeff')} desc={$t('settings.excludeff_desc')}><FFExcludeComponent /></SettingContainer>
 <!-- svelte-ignore a11y-click-events-have-key-events -->
